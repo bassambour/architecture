@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sidali Krouka — Architecte</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --limestone:#E4E0D6;
+    --paper:#F7F4EC;
+    --ink:#1B241E;
+    --brick:#9C4A2B;
+    --blueprint:#2E4A5C;
+    --line:#A79C8A;
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'IBM Plex Sans', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;} }
+
+  body{
+    background:var(--limestone);
+    color:var(--ink);
+    font-family:var(--body);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{color:inherit;}
+  img{max-width:100%; display:block;}
+
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
+  @media (max-width:640px){ .wrap{padding:0 20px;} }
+
+  /* ---------- registration marks / blueprint furniture ---------- */
+  .reg-mark{position:absolute; width:14px; height:14px; z-index:5;}
+  .reg-mark::before,.reg-mark::after{content:"";position:absolute;background:var(--ink);}
+  .reg-mark::before{top:50%;left:0;width:100%;height:1px;transform:translateY(-50%);}
+  .reg-mark::after{left:50%;top:0;height:100%;width:1px;transform:translateX(-50%);}
+  .tl{top:20px;left:20px;} .tr{top:20px;right:20px;} .bl{bottom:20px;left:20px;} .br{bottom:20px;right:20px;}
+
+  .coord{
+    position:absolute; font-family:var(--mono); font-size:11px; letter-spacing:.04em;
+    color:var(--blueprint); opacity:.75;
+  }
+
+  /* ---------- nav ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:22px 32px; mix-blend-mode:normal;
+    font-family:var(--mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase;
+    background:var(--limestone);
+    transform:translateY(0);
+    transition:transform .35s ease, box-shadow .35s ease;
+  }
+  header.hide{transform:translateY(-100%);}
+  header.scrolled{box-shadow:0 1px 0 var(--line);}
+  header .mark{font-family:var(--display); font-weight:700; font-size:16px; letter-spacing:.02em; text-transform:none;}
+  header nav{display:flex; gap:28px;}
+  header nav a{text-decoration:none; position:relative; padding-bottom:2px;}
+  header nav a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--brick);transition:width .25s ease;}
+  header nav a:hover::after{width:100%;}
+  @media (max-width:640px){ header nav{display:none;} }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative; min-height:100svh; display:flex; flex-direction:column; justify-content:flex-end;
+    padding:140px 0 0;
+    overflow:hidden;
+    border-bottom:1px solid var(--line);
+  }
+  .hero .wrap{position:relative; padding-bottom:64px;}
+  .hero .kicker{
+    font-family:var(--mono); font-size:12px; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--blueprint); margin-bottom:18px; display:flex; align-items:center; gap:10px;
+  }
+  .hero .kicker .dot{width:6px;height:6px;border-radius:50%; background:var(--brick);}
+  .hero h1{
+    font-family:var(--display); font-weight:700;
+    font-size:clamp(52px, 11vw, 148px); line-height:0.92; letter-spacing:-0.01em;
+    text-transform:uppercase;
+  }
+  .hero h1 span{display:block;}
+  .hero h1 .accent{color:var(--brick); font-style:normal;}
+  .hero .tagline{
+    max-width:520px; margin-top:28px; font-size:18px; color:var(--ink); opacity:.85;
+  }
+  .hero .meta-row{
+    display:flex; flex-wrap:wrap; gap:40px; margin-top:56px;
+    font-family:var(--mono); font-size:12px; letter-spacing:.04em; color:var(--blueprint);
+  }
+  .hero .meta-row div span{display:block; color:var(--ink); opacity:.6; font-size:10px; text-transform:uppercase; letter-spacing:.1em; margin-bottom:4px;}
+
+  .compass{
+    position:absolute; right:32px; top:150px; width:74px; height:74px; opacity:.85;
+  }
+  @media (max-width:900px){ .compass{display:none;} }
+
+  /* ---------- section shell ---------- */
+  section{position:relative; padding:120px 0;}
+  section.tight{padding:90px 0;}
+  .sheet-label{
+    font-family:var(--mono); font-size:12px; letter-spacing:.1em; color:var(--brick);
+    text-transform:uppercase; margin-bottom:18px; display:flex; align-items:center; gap:10px;
+  }
+  .sheet-label::before{content:""; width:24px; height:1px; background:var(--brick);}
+  h2.section-title{
+    font-family:var(--display); font-weight:600; font-size:clamp(30px,4.2vw,46px);
+    letter-spacing:-0.01em; max-width:720px; margin-bottom:8px;
+  }
+  .section-sub{color:var(--ink); opacity:.7; max-width:560px; margin-top:14px; font-size:16px;}
+
+  /* ---------- about ---------- */
+  .about-grid{
+    display:grid; grid-template-columns:1.3fr 1fr; gap:64px; margin-top:56px; align-items:start;
+  }
+  @media (max-width:860px){ .about-grid{grid-template-columns:1fr;} }
+  .about-grid p{font-size:17px; margin-bottom:18px; max-width:560px;}
+  .info-card{
+    background:var(--paper); border:1px solid var(--line); padding:32px;
+    position:relative;
+  }
+  .info-card .reg-mark{width:10px;height:10px;}
+  .info-card dl{font-family:var(--mono); font-size:13px;}
+  .info-card dt{color:var(--blueprint); text-transform:uppercase; letter-spacing:.08em; font-size:10px; margin-top:20px;}
+  .info-card dt:first-child{margin-top:0;}
+  .info-card dd{margin-top:6px; font-size:14px; color:var(--ink);}
+
+  /* ---------- philosophy ---------- */
+  .principles{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line);
+    margin-top:56px; border:1px solid var(--line);
+  }
+  @media (max-width:860px){ .principles{grid-template-columns:1fr 1fr;} }
+  @media (max-width:520px){ .principles{grid-template-columns:1fr;} }
+  .principle{background:var(--paper); padding:36px 28px; min-height:220px; display:flex; flex-direction:column; justify-content:space-between;}
+  .principle .id{font-family:var(--mono); font-size:12px; color:var(--brick);}
+  .principle h3{font-family:var(--display); font-size:19px; font-weight:600; margin:22px 0 10px;}
+  .principle p{font-size:14.5px; opacity:.78;}
+
+  /* ---------- projects ---------- */
+  .project-grid{margin-top:40px; display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:var(--line); border:1px solid var(--line);}
+  @media (max-width:760px){ .project-grid{grid-template-columns:1fr;} }
+  .project-card{background:var(--paper); display:flex; flex-direction:column;}
+  .project-card .thumb{position:relative; aspect-ratio:4/3; overflow:hidden; background:var(--ink);}
+  .project-card .thumb .slide{position:absolute; inset:0; opacity:0; transition:opacity 1s ease;}
+  .project-card .thumb .slide.active{opacity:1;}
+  .project-card .thumb .slide img{width:100%; height:100%; object-fit:cover; display:block;}
+  .project-card .thumb .num-badge{
+    position:absolute; top:14px; left:14px; z-index:3; font-family:var(--mono); font-size:11px;
+    background:var(--paper); color:var(--brick); padding:4px 9px; letter-spacing:.06em;
+  }
+  .project-card .thumb .award-badge{
+    position:absolute; top:14px; right:14px; z-index:3; font-family:var(--mono); font-size:10px;
+    background:var(--brick); color:var(--paper); padding:4px 9px; letter-spacing:.05em; text-transform:uppercase;
+  }
+  .project-card .thumb .dots{position:absolute; bottom:12px; left:50%; transform:translateX(-50%); z-index:3; display:flex; gap:6px;}
+  .project-card .thumb .dots .dot{width:6px; height:6px; border-radius:50%; background:rgba(247,244,236,.55); transition:background .3s ease;}
+  .project-card .thumb .dots .dot.active{background:var(--brick);}
+  .project-card .body{padding:24px 26px 28px;}
+  .project-card .p-title{font-family:var(--display); font-weight:600; font-size:21px; margin-bottom:8px;}
+  .project-card .p-meta{font-family:var(--mono); font-size:11.5px; color:var(--blueprint); text-transform:uppercase; letter-spacing:.05em; display:flex; gap:14px; flex-wrap:wrap;}
+  .project-card .p-meta span{opacity:.85;}
+  .project-card.placeholder .thumb{background:var(--limestone); border:1px dashed var(--line); display:flex; align-items:center; justify-content:center;}
+  .project-card.placeholder .thumb::after{content:"À venir"; font-family:var(--mono); font-size:12px; color:var(--line); text-transform:uppercase; letter-spacing:.08em;}
+  .project-card.placeholder .p-title{opacity:.45;}
+  .project-card.placeholder .p-meta{opacity:.35;}
+  .see-more{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 20px;
+    text-decoration: none;
+    font-family: var(--mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: var(--brick);
+    border-bottom: 1px solid transparent;
+    transition: color .25s ease, border-color .25s ease, transform .25s ease;
+}
+
+.see-more::after{
+    content: "→";
+    transition: transform .25s ease;
+}
+
+.see-more:hover{
+    color: var(--ink);
+    border-color: var(--brick);
+}
+
+.see-more:hover::after{
+    transform: translateX(4px);
+}
+
+  .note{
+    margin-top:32px; padding:16px 20px; border:1px dashed var(--line); font-family:var(--mono);
+    font-size:12.5px; color:var(--blueprint); background:var(--paper);
+  }
+
+  /* ---------- services ---------- */
+  .services{margin-top:56px; display:grid; grid-template-columns:repeat(2,1fr); gap:40px 60px;}
+  @media (max-width:700px){ .services{grid-template-columns:1fr;} }
+  .service{border-left:1px solid var(--brick); padding-left:20px;}
+  .service h3{font-family:var(--display); font-size:18px; font-weight:600; margin-bottom:8px;}
+  .service p{font-size:14.5px; opacity:.78;}
+
+  /* ---------- contact ---------- */
+  .contact{background:var(--ink); color:var(--limestone);}
+  .contact .sheet-label{color:var(--brick);}
+  .contact h2.section-title{color:var(--limestone);}
+  .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:64px; margin-top:56px;}
+  @media (max-width:800px){ .contact-grid{grid-template-columns:1fr;} }
+  .contact-grid a.big-link{
+    font-family:var(--display); font-size:clamp(24px,3.4vw,36px); font-weight:600;
+    display:inline-block; text-decoration:none; border-bottom:1px solid rgba(228,224,214,0.3);
+    padding-bottom:6px; margin-bottom:26px;
+  }
+  .contact-grid a.big-link:hover{border-color:var(--brick); color:var(--brick);}
+  .contact-list{font-family:var(--mono); font-size:13px; opacity:.8; line-height:2;}
+  footer{
+    padding:26px 0; font-family:var(--mono); font-size:11px; opacity:.55;
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+  }
+
+  .reveal{opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1; transform:none;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="mark">S. KROUKA</div>
+  <nav>
+    <a href="#about">Profil</a>
+    <a href="#philosophy">Approche</a>
+    <a href="#projects">Projets</a>
+    <a href="#services">Prestations</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="reg-mark tl"></div>
+  <div class="reg-mark tr"></div>
+  <div class="reg-mark bl"></div>
+  <div class="reg-mark br"></div>
+  <div class="coord" style="top:24px; left:44px;">36.7752° N — 5.8967° E</div>
+  <div class="coord" style="bottom:24px; right:44px;">TAHER · ALGÉRIE</div>
+
+  <svg class="compass" viewBox="0 0 100 100" fill="none">
+    <circle cx="50" cy="50" r="46" stroke="#2E4A5C" stroke-width="1"/>
+    <path d="M50 8 L58 50 L50 92 L42 50 Z" fill="#9C4A2B"/>
+    <text x="50" y="22" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#1B241E">N</text>
+  </svg>
+
+  <div class="wrap">
+    <div class="kicker"><span class="dot"></span> Architecte — Cabinet d'architecture et d'urbanisme Le Werkbund</div>
+    <h1><span>Sidali</span><span class="accent">Krouka</span></h1>
+    <p class="tagline">La forme naît de l'usage. Une architecture pensée depuis Taher, ancrée dans son territoire, rigoureuse dans son tracé et honnête dans ses matériaux.</p>
+    <div class="meta-row">
+      <div><span>Fonction</span>Architecte gérant</div>
+      <div><span>Cabinet</span>Le Werkbund</div>
+      <div><span>En activité depuis</span>2014</div>
+      <div><span>Formation</span>Université de Jijel, 2005–2010</div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="sheet-label">Feuille A.01 — Profil</div>
+      <h2 class="section-title">Un architecte de terrain, formé et installé dans l'Est algérien.</h2>
+    </div>
+    <div class="about-grid">
+      <div class="reveal">
+        <p>Depuis juin 2014, Sidali Krouka dirige le Cabinet d'architecture et d'urbanisme Le Werkbund, une structure basée à Taher qui accompagne particuliers, promoteurs et collectivités dans leurs projets de construction, de réhabilitation et d'aménagement urbain.</p>
+        <p>Diplômé de l'Université de Jijel (2005–2010), il construit une pratique attentive au contexte local — climat, matériaux disponibles, usages réels des habitants — plutôt qu'à des formes importées. Le nom du cabinet, Le Werkbund, revendique cet héritage : une architecture où la forme sert la fonction et où l'artisanat dialogue avec la technique.</p>
+      </div>
+      <div class="info-card">
+        <div class="reg-mark tl"></div>
+        <div class="reg-mark br"></div>
+        <dl>
+          <dt>Poste actuel</dt>
+          <dd>Architecte gérant, Cabinet Le Werkbund</dd>
+          <dt>Période</dt>
+          <dd>Juin 2014 — aujourd'hui</dd>
+          <dt>Formation</dt>
+          <dd>Architecture, Université de Jijel — promotion 2010</dd>
+          <dt>Localisation</dt>
+          <dd>Taher, wilaya de Jijel, Algérie</dd>
+          <dt>Bureau</dt>
+          <dd>Bureau d'architecture Krouka Sidali</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="philosophy" class="tight">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="sheet-label">Feuille A.02 — Approche</div>
+      <h2 class="section-title">Quatre principes qui structurent chaque projet.</h2>
+    </div>
+    <div class="principles reveal">
+      <div class="principle">
+        <span class="id">P.01</span>
+        <div>
+          <h3>Fonction avant forme</h3>
+          <p>Chaque plan part des usages réels : circulation, lumière, intimité — la forme en découle, jamais l'inverse.</p>
+        </div>
+      </div>
+      <div class="principle">
+        <span class="id">P.02</span>
+        <div>
+          <h3>Matériaux honnêtes</h3>
+          <p>Le choix des matériaux privilégie leur nature et leur disponibilité locale plutôt que l'effet décoratif.</p>
+        </div>
+      </div>
+      <div class="principle">
+        <span class="id">P.03</span>
+        <div>
+          <h3>Ancrage territorial</h3>
+          <p>Climat, relief et tissu urbain de Taher et de sa région orientent chaque implantation.</p>
+        </div>
+      </div>
+      <div class="principle">
+        <span class="id">P.04</span>
+        <div>
+          <h3>Suivi de bout en bout</h3>
+          <p>De l'esquisse au chantier, un seul interlocuteur garantit la cohérence du projet.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="sheet-label">Feuille A.03 — Index des projets</div>
+      <h2 class="section-title">Sélection de projets</h2>
+      <p class="section-sub">Équipements publics, résidentiel, urbanisme — un aperçu des réalisations du cabinet, complété au fil des projets.</p>
+    </div>
+
+<div class="project-grid reveal">
+      <div class="project-card" data-slideshow>
+        <div class="thumb">
+          <span class="num-badge">01</span>
+          <div class="slide active"><img src="images/1.jpg" alt="APC Taher — Annexe Tassift"></div>
+          <div class="dots"><span class="dot active"></span><span class="dot"></span></div>
+        </div>
+        <div class="body">
+          <div class="p-title">APC Taher — Annexe Tassift</div>
+          <div class="p-meta"><span>Équipement public</span><span>Tassift, Taher</span><span>2026</span></div>
+        </div>
+        <a href="https://www.facebook.com/photo?fbid=1623228045409554&set=pcb.1623228515409507" class="see-more">See More</a>
+      </div>
+      <div class="project-card" data-slideshow>
+        <div class="thumb">
+          <span class="num-badge">02</span>
+          <div class="slide active"><img src="images/2.jpg" alt="Bâtiment administratif — Rue des Moudjahidine"></div>
+          <div class="dots"><span class="dot active"></span><span class="dot"></span><span class="dot"></span></div>
+        </div>
+        <div class="body">
+          <div class="p-title">Bâtiment administratif — Rue des Moudjahidine</div>
+          <div class="p-meta"><span>Équipement administratif</span><span>Taher</span><span>Lauréat du concours</span></div>
+        </div>
+        <a href="https://www.facebook.com/photo/?fbid=1579259873139705&set=pcb.1579260306472995" class="see-more">See More</a>
+
+      </div>
+      <div class="project-card" data-slideshow>
+        <div class="thumb">
+         <span class="num-badge">03</span>
+         <div class="slide active">
+            <img src="images/3.jpg" alt="Villa résidentielle contemporaine">
+         </div>
+         <div class="dots">
+            <span class="dot active"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+         </div>
+       </div>
+       <div class="body">
+         <div class="p-title">Villa Résidentielle Contemporaine</div>
+           <div class="p-meta">
+                  <span>Résidentiel</span>
+                  <span>Identité · Authenticité · Simplicité · Élégance</span>
+             </div>
+        </div>
+        <a href="https://www.facebook.com/photo/?fbid=1249565349442494&set=pcb.1249566666109029" class="see-more" target="_blank"> See More</a>
+     </div>
+     <div class="project-card" data-slideshow>
+        <div class="thumb">
+         <span class="num-badge">04</span>
+        <div class="slide active">
+            <img src="images/4.jpg" alt="Place Publique – Ouled Souissi">
+        </div>
+        <div class="dots">
+            <span class="dot active"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+        </div>
+       </div>
+
+       <div class="body">
+        <div class="p-title">Place Publique – Ouled Souissi</div>
+          <div class="p-meta">
+            <span>Aménagement Urbain</span>
+            <span>Ouled Souissi, Taher</span>
+            <span>Projet Lauréat du Concours</span>
+          </div>
+          <p class="p-desc">
+            Projet lauréat du concours de conception d'une place publique sur le site de l'ancienne
+            fourrière municipale d'Ouled Souissi. Bien que le projet soit actuellement suspendu
+            au niveau de la commune, il illustre notre vision d'un espace public alliant identité,
+            fonctionnalité et qualité paysagère.
+           </p>
+        </div>
+        <a href="https://www.facebook.com/photo/?fbid=1579254943140198&set=pcb.1579256206473405" class="see-more" target="_blank">See More</a>
+      </div>
+      
+      </div>
+    </div>
+    <div class="note reveal">◌ Chaque projet fait défiler ses photos automatiquement. Envoie-moi d'autres réalisations pour remplacer l'emplacement « à venir ».</div>
+  </div>
+</section>
+
+<section id="services" class="tight">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="sheet-label">Feuille A.04 — Prestations</div>
+      <h2 class="section-title">Ce que couvre le cabinet</h2>
+    </div>
+    <div class="services reveal">
+      <div class="service">
+        <h3>Conception architecturale</h3>
+        <p>Esquisses, permis de construire, plans d'exécution pour projets résidentiels et tertiaires.</p>
+      </div>
+      <div class="service">
+        <h3>Urbanisme</h3>
+        <p>Plans de masse, études d'aménagement et accompagnement des collectivités locales.</p>
+      </div>
+      <div class="service">
+        <h3>Suivi de chantier</h3>
+        <p>Coordination des entreprises, contrôle de conformité et de la qualité d'exécution.</p>
+      </div>
+      <div class="service">
+        <h3>Réhabilitation</h3>
+        <p>Mise à niveau, extension et rénovation de bâtiments existants.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="sheet-label">Feuille A.05 — Contact</div>
+      <h2 class="section-title">Un projet à Taher, Jijel ou ailleurs ?</h2>
+    </div>
+    <div class="contact-grid reveal">
+      <div>
+        <a class="big-link" href="tel:+213656949397">+213 656 94 93 97</a><br>
+        <a class="big-link" href="https://maps.app.goo.gl/CBUXiz4E6KmAMmDk9" target="_blank" rel="noopener">Voir sur Google Maps ↗</a>
+      </div>
+      <div class="contact-list">
+        Bureau d'architecture Krouka Sidali<br>
+        Cabinet d'architecture et d'urbanisme Le Werkbund<br>
+        Taher, wilaya de Jijel, Algérie<br>
+        Facebook — sidalikrouka.architecte
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <footer>
+      <span>© 2026 Sidali Krouka — Cabinet Le Werkbund</span>
+      <span>Feuille A.05 / A.05</span>
+    </footer>
+  </div>
+</section>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:0.15});
+  revealEls.forEach(el=>io.observe(el));
+
+  const header = document.querySelector('header');
+  let lastY = window.scrollY;
+  let ticking = false;
+  window.addEventListener('scroll', ()=>{
+    if(!ticking){
+      requestAnimationFrame(()=>{
+        const y = window.scrollY;
+        header.classList.toggle('scrolled', y > 10);
+        if(y > lastY && y > 120){
+          header.classList.add('hide');
+        } else {
+          header.classList.remove('hide');
+        }
+        lastY = y;
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }, {passive:true});
+</script>
+
+</body>
+</html>
